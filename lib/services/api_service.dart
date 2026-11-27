@@ -2,7 +2,7 @@
 
 class ApiService {
 
-  // for at køre projekt her nu  dd
+  // for at køre projekt her nu 
   // flutter run -d chrome --web-port=52563 --web-browser-flag="--disable-web-security"
   
   // Adressen på vores CarPartsAPI.

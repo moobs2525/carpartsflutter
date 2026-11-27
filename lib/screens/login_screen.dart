@@ -2,7 +2,7 @@
 import 'home_screen.dart';
 
 
-// LoginScreen er den første skærm, brugeren ser. dd
+// LoginScreen er den første skærm, brugeren ser.
 class LoginScreen extends StatefulWidget {
 
   // Constructor til LoginScreen.
