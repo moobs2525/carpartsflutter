@@ -5,7 +5,7 @@ import '../widgets/carparts_appbar.dart';
 import '../services/api_service.dart';
 
 
-// HomeScreen er vores forside,
+// HomeScreen er vores forside, dd
 class HomeScreen extends StatelessWidget {
 
   // Gemmer brugernavnet på den bruger, der er logget ind.
