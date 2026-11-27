@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
               
               // Navnet, i top af login
               const Text(
-                'CarParts',
+                'CarParts Mobile',
 
                 // TextStyle bestemmer tekstens udseende.
                 style: TextStyle(

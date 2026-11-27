@@ -42,7 +42,7 @@ class CarPartsAppBar extends StatelessWidget
 
       // titlen
       title: const Text(
-        'CarParts',
+        'CarParts Mobile',
 
         // TextStyle bestemmer tekstens udseende.
         style: TextStyle(
