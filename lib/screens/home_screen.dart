@@ -2,7 +2,6 @@
 import 'create_part_screen.dart';
 import '../widgets/carparts_appbar.dart';
 
-import '../services/api_service.dart';
 
 
 // HomeScreen er vores forside,
@@ -147,30 +146,7 @@ class HomeScreen extends StatelessWidget {
 
                 // Afstand mellem Se varer og vores testknap.
                 const SizedBox(height: 30),
-
-// Midlertidig test af forbindelsen til CarPartsAPI.
-                ElevatedButton(
-                  onPressed: () async {
-
-                    try {
-
-                      // Opretter en instans af vores API-service.
-                      final apiService = ApiService();
-
-                      // Sender en POST-request til API'et.
-                      final result = await apiService.testConnection();
-
-                      // Udskriver svaret fra API'et i konsollen.
-                      debugPrint(result);
-
-                    } catch (e) {
-
-                      // Udskriver eventuelle fejl i konsollen.
-                      debugPrint('API fejl: $e');
-                    }
-                  },
-                  child: const Text('Test API forbindelse'),
-                ),
+                
               ],
               
             ),

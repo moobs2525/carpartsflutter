@@ -1,4 +1,6 @@
-﻿import 'package:http/http.dart' as http;
+﻿import 'dart:convert';
+import 'package:http/http.dart' as http;
+import '../models/post.dart';
 
 class ApiService {
 
@@ -10,15 +12,13 @@ class ApiService {
   static const String baseUrl = 'http://localhost:5444';
 
   // Tester forbindelsen til vores API.
-  Future<String> testConnection() async {
+  Future<String> testConnection(String number) async {
+    
 
     // Opretter adressen til vores endpoint.
-    final url = Uri.parse('$baseUrl/test');
+    final url = Uri.parse('$baseUrl/testFlutter{$number}');
 
     // Sender en POST-request til API'et.sd
-    
-    
-    
     
     final response = await http.post(url);
 
@@ -36,4 +36,51 @@ class ApiService {
       );
     }
   }
+  // OPRETTELSE AF OPSLAG   -----------NY--------
+
+  // Modtager et Post-objekt med oplysninger om reservedelen.
+  // Future<String> betyder, at metoden returnerer en tekst,
+  // når den asynkrone operation er færdig.
+  Future<String> createPost(Post post) async {
+
+    // Opretter adressen til vores nye endpoint.
+    final url = Uri.parse('$baseUrl/createPost');
+
+
+    // Sender en POST-request til API'et.
+    final response = await http.post(
+
+      // Adressen på vores endpoint.
+      url,
+
+      // Fortæller API'et, at vi sender data i JSON-format.
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      // toJson() omdanner Post-objektet til et Map.
+      // jsonEncode() omdanner derefter vores Map til JSON.
+      body: jsonEncode(post.toJson()),
+    );
+
+
+    // Kontrollerer, om opslaget blev oprettet korrekt.
+    if (response.statusCode == 200) {
+
+      // Returnerer beskeden fra API'et.
+      return response.body;
+
+    } else {
+
+      // Kaster en fejl med statuskode og besked fra API'et.
+      throw Exception(
+        'Fejl ved oprettelse af opslag: '
+            '${response.statusCode} - ${response.body}',
+      );
+    }
+  }
 }
+  
+  
+  
+  
