@@ -9,14 +9,15 @@ class ApiService {
   
   // Adressen på vores CarPartsAPI.
   // Portnummeret er fra vores api projekt
-  static const String baseUrl = 'http://localhost:5444';
+  //static const String baseUrl = 'http://localhost:5444';
+  static const String baseUrl = 'http://localhost:5000';
 
   // Tester forbindelsen til vores API.
   Future<String> testConnection(String number) async {
     
 
     // Opretter adressen til vores endpoint.
-    final url = Uri.parse('$baseUrl/testFlutter{$number}');
+    final url = Uri.parse('$baseUrl/testFlutter');
 
     // Sender en POST-request til API'et.sd
     
@@ -24,7 +25,6 @@ class ApiService {
 
     // Kontrollerer om forespørgslen lykkedes.
     if (response.statusCode == 200) {
-
       // Returnerer svaret fra API'et.
       return response.body;
 
@@ -36,20 +36,36 @@ class ApiService {
       );
     }
   }
+
+
+  Future<bool> isCredentialsValid(String username, String password) async {
+    // Opretter adressen til vores endpoint.
+    final url = Uri.parse('$baseUrl/login?username=$username&password=$password');
+
+    // Sender en GET-request til API'et.
+    final response = await http.get(url);
+
+    // Kontrollerer om forespørgslen lykkedes.
+    if (response.statusCode == 200) {
+      return true;
+
+    } else {
+      // Kaster en fejl, hvis forespørgslen mislykkes.
+      throw Exception('Fejl ved hentning af opslag: ${response.statusCode}',
+      );
+    }
+  }
   // OPRETTELSE AF OPSLAG   -----------NY--------
 
   // Modtager et Post-objekt med oplysninger om reservedelen.
   // Future<String> betyder, at metoden returnerer en tekst,
   // når den asynkrone operation er færdig.
   Future<String> createPost(Post post) async {
-
     // Opretter adressen til vores nye endpoint.
     final url = Uri.parse('$baseUrl/createPost');
 
-
     // Sender en POST-request til API'et.
     final response = await http.post(
-
       // Adressen på vores endpoint.
       url,
 

@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import '../services/api_service.dart';
 import 'home_screen.dart';
 
 
@@ -16,8 +17,9 @@ class LoginScreen extends StatefulWidget {
 
 
 // Denne klasse indeholder login-skærmens funktionalitet.
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends State<LoginScreen>{
   
+  final ApiService apiService = ApiService();
   // Controller til brugernavn.
   final TextEditingController usernameController =
   TextEditingController();
@@ -169,16 +171,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   // onPressed bliver kaldt, logind
                   onPressed: () {
 
-
-                    // Henter brugernavnet fra tekstfeltet.
-                    String username = usernameController.text;
-
-
                     // Kontrollerer, om brugeren har udfyldt, både brugernavn og adgangskode.
-                    if (username.isNotEmpty &&
-                        passwordController.text.isNotEmpty) {
-                      
-
+                    if (apiService.isCredentialsValid(usernameController.text, passwordController.text) == true) {
+                    
                       // Navigator bruges til at skifte, mellem forskellige skærme.
                       //
                       // push() åbner HomeScreen oven på LoginScreen.
@@ -189,26 +184,23 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(
 
                           // builder opretter vores HomeScreen.
-                          //
                           // Vi sender brugernavnet videre, så det kan vises i vores AppBar.
                           builder: (context) => HomeScreen(
-                            username: username,
+                            username: usernameController.text,
                           ),
                         ),
                       );
 
 
                     } else {
-
-
                       // fejl besked hvis ikke korrekt bruger
                       ScaffoldMessenger.of(context).showSnackBar(
 
                         // SnackBar vises i bunden af skærmen, og giver beskeden fra tekst
-                        const SnackBar(
-
+                        SnackBar(
                           content: Text(
-                            'Indtast brugernavn og adgangskode',
+                            //'Forkert brugernavn eller adgangskode. Prøv igen.',
+                            'Username: ${usernameController.text} Password: ${passwordController.text}',
                           ),
                         ),
                       );
