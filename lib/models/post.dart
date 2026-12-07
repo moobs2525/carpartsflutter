@@ -14,7 +14,7 @@ class Post {
   final String vin;
   
   final String brand;
-  
+
   final String model;
   
   final int year;
@@ -39,13 +39,13 @@ class Post {
   Map<String, dynamic> toJson() {
 
     return {
-      'title': title,
-      'price': price,
-      'state': state,
-      'vin': vin,
-      'brand': brand,
-      'model': model,
-      'year': year,
+      "_VinNumber": vin,
+      "_Name": title,
+      "_Price": price,
+      "_ProductState": state,
+      "_Brand": brand,
+      "_Model": model,
+      "_Year": year,
     };
   }
 }

@@ -172,8 +172,9 @@ class _LoginScreenState extends State<LoginScreen>{
                   onPressed: () {
 
                     // Kontrollerer, om brugeren har udfyldt, både brugernavn og adgangskode.
-                    if (apiService.isCredentialsValid(usernameController.text, passwordController.text) == true) {
-                    
+                    if (!usernameController.text.isEmpty &&
+                        !passwordController.text.isEmpty) {
+
                       // Navigator bruges til at skifte, mellem forskellige skærme.
                       //
                       // push() åbner HomeScreen oven på LoginScreen.

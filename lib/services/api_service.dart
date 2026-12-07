@@ -62,7 +62,7 @@ class ApiService {
   // når den asynkrone operation er færdig.
   Future<String> createPost(Post post) async {
     // Opretter adressen til vores nye endpoint.
-    final url = Uri.parse('$baseUrl/createPost');
+    final url = Uri.parse('$baseUrl/testPost');
 
     // Sender en POST-request til API'et.
     final response = await http.post(
