@@ -1,7 +1,6 @@
 // Post-klassen indeholder de oplysninger,
 // som skal sendes fra Flutter til vores API.
 class Post {
-
  
   // API'et bruger også denne som reservedelens navn.
   final String title;
@@ -37,7 +36,6 @@ class Post {
   // toJson() omdanner vores Post-objekt til et Map,
   // som efterfølgende kan konverteres til JSON.
   Map<String, dynamic> toJson() {
-
     return {
       "_VinNumber": vin,
       "_Name": title,

@@ -1,6 +1,7 @@
 ﻿import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/post.dart';
+import '../models/LoginRequest.dart';
 
 class ApiService {
 
@@ -9,8 +10,8 @@ class ApiService {
   
   // Adressen på vores CarPartsAPI.
   // Portnummeret er fra vores api projekt
-  //static const String baseUrl = 'http://localhost:5444';
-  static const String baseUrl = 'http://localhost:5000';
+  static const String baseUrl = 'http://localhost:5444';
+  //static const String baseUrl = 'http://localhost:5000';
 
   // Tester forbindelsen til vores API.
   Future<String> testConnection(String number) async {
@@ -38,12 +39,18 @@ class ApiService {
   }
 
 
-  Future<bool> isCredentialsValid(String username, String password) async {
+  Future<bool> isCredentialsValid(LoginRequest loginRequest) async {
     // Opretter adressen til vores endpoint.
-    final url = Uri.parse('$baseUrl/login?username=$username&password=$password');
+    final url = Uri.parse('$baseUrl/login');
 
-    // Sender en GET-request til API'et.
-    final response = await http.get(url);
+    // Sender en POST-request til API'et.
+    final response = await http.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode(loginRequest.toJson()),
+    );
 
     // Kontrollerer om forespørgslen lykkedes.
     if (response.statusCode == 200) {

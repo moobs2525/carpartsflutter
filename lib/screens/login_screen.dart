@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import 'home_screen.dart';
+import '../models/LoginRequest.dart';
 
 
 // LoginScreen er den første skærm, brugeren ser.
@@ -170,10 +171,15 @@ class _LoginScreenState extends State<LoginScreen>{
 
                   // onPressed bliver kaldt, logind
                   onPressed: () {
+                    LoginRequest loginRequest = LoginRequest(
+                      username: usernameController.text,
+                      password: passwordController.text
+                    );
 
                     // Kontrollerer, om brugeren har udfyldt, både brugernavn og adgangskode.
-                    if (!usernameController.text.isEmpty &&
-                        !passwordController.text.isEmpty) {
+                    if (apiService.isCredentialsValid(loginRequest) == true) 
+                    {
+                    
 
                       // Navigator bruges til at skifte, mellem forskellige skærme.
                       //
@@ -191,8 +197,6 @@ class _LoginScreenState extends State<LoginScreen>{
                           ),
                         ),
                       );
-
-
                     } else {
                       // fejl besked hvis ikke korrekt bruger
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -207,8 +211,7 @@ class _LoginScreenState extends State<LoginScreen>{
                       );
                     }
                   },
-
-
+                 
                   // Teksten på login-knappen.
                   child: const Text(
                     'Log ind',
