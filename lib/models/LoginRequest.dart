@@ -10,8 +10,8 @@ class LoginRequest {
 
   Map<String, dynamic> toJson() {
     return {
-      "Username" : username,
-      "Password" : password
+      "_Username" : username,
+      "_Password" : password
     };
   }
 }
