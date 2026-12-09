@@ -62,7 +62,6 @@ class CarPartsAppBar extends StatelessWidget implements PreferredSizeWidget {
 
         // TextButton.icon opretter en knap med tekst og ikon til logud,
         TextButton.icon(
-          // hvad der sker når trykket
           onPressed: () async {
             try {
               bool logoutSuccess = await apiService.logout();

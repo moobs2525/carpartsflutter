@@ -144,7 +144,6 @@ class HomeScreen extends StatelessWidget {
                 ),
 
 
-                // Afstand mellem Se varer og vores testknap.
                 const SizedBox(height: 30),
                 
               ],

@@ -9,8 +9,7 @@ class CreatePartScreen extends StatefulWidget {
   // Gemmer brugernavnet på den bruger, der er logget ind.
   final String username;
 
-  // Constructor til CreatePartScreen.
-  // required betyder, at vi skal sende et username med.
+  
   const CreatePartScreen({super.key, required this.username});
 
   // Opretter den State-klasse, som styrer sidens tilstand.

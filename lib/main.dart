@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
 
-      // Første side er login
+     
       home: const LoginScreen(),
     );
   }

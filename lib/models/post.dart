@@ -31,7 +31,7 @@ class Post {
   });
 
   // toJson() omdanner vores Post-objekt til et Map,
-  // som efterfølgende kan konverteres til JSON.
+  
   Map<String, dynamic> toJson() {
     return {
       "_VinNumber": vin,

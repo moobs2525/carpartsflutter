@@ -145,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
 
                     try {
-                      // Kontrollerer, om brugeren har udfyldt, både brugernavn og adgangskode.
+                    
                       bool isValid = await apiService.isCredentialsValid(
                         loginRequest,
                       );
