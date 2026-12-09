@@ -380,52 +380,38 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
                           // Opretter en instans af vores API-service.
                           final apiService = ApiService();
 
-                          // Sender vores Post-objekt til API'et.
+                          // Sending vores Post-objekt til API'et.
                           // await venter på svaret fra API'et.
-                          final result = await apiService.createPost(post);
+                          bool result = await apiService.createPost(post);
 
                           // Udskriver svaret fra API'et i konsollen.
-                          debugPrint(result);
+                          if (result == true) {
+                            if (!context.mounted) return;
+                            // Viser en besked om, at reservedelen er oprettet.
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Reservedelen er oprettet'),
+                              ),
+                            );
+                            debugPrint('Reservedelen er oprettet');
+                          } else {
+                            if (!context.mounted) return;
 
-                          // Kontrollerer, om skærmen stadig er aktiv,
-                          // efter vi har ventet på svaret fra API'et.
-                          if (!context.mounted) return;
-
-                          // Viser en besked om, at reservedelen er oprettet.
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Reservedelen er oprettet'),
-                            ),
-                          );
+                            // Viser en besked til brugeren, hvis oprettelsen mislykkes.
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Kunne ikke oprette reservedelen',
+                                ),
+                              ),
+                            );
+                            debugPrint('Kunne ikke oprette reservedelen');
+                          }
                         } catch (e) {
                           // Udskriver eventuelle fejl i konsollen.
                           debugPrint('API fejl: $e');
-
-                          // Kontrollerer, om skærmen stadig er aktiv.
-                          if (!context.mounted) return;
-
-                          // Viser en besked til brugeren, hvis oprettelsen mislykkes.
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Kunne ikke oprette reservedelen'),
-                            ),
-                          );
                         }
                       },
-                      /*
-                      
-
-                        // viser en besked
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          
-                          const SnackBar(
-                            content: Text('p'
-                              ,
-                            ),
-                          ),
-                        );
-                      },
-  */
 
                       // Ikon med et flueben.
                       icon: const Icon(Icons.check_circle),

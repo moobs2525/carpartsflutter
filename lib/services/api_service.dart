@@ -5,19 +5,23 @@ import 'package:http/http.dart' as http;
 import '../models/post.dart';
 import '../models/LoginRequest.dart';
 
+import 'package:http/browser_client.dart';
+
 class ApiService {
   // for at køre projekt her nu
   // flutter run -d chrome --web-port=52563 --web-browser-flag="--disable-web-security"
 
   // Adressen på vores CarPartsAPI.
   // Portnummeret er fra vores api projekt
-  static const String baseUrl = 'http://localhost:5444';
-  //static const String baseUrl = 'http://localhost:5000';
+  //static const String baseUrl = 'http://localhost:5444';
+  static const String baseUrl = 'http://localhost:5000';
 
-   Future<bool> isCredentialsValid(LoginRequest loginRequest) async {
-    final url = Uri.parse('$baseUrl/Login');
+  Future<bool> isCredentialsValid(LoginRequest loginRequest) async {
+  final url = Uri.parse('$baseUrl/Login');
+  final client = BrowserClient()..withCredentials = true;
 
-    final response = await http.post(
+  try {
+    final response = await client.post(
       url,
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode(loginRequest.toJson()),
@@ -32,41 +36,52 @@ class ApiService {
     }
 
     throw Exception(
-      'Fejl ved hentning af opslag: ${response.statusCode} ${response.body}',
+      'Fejl ved login: ${response.statusCode} ${response.body}',
     );
+  } finally {
+    client.close();
   }
-
+}
 
   // Modtager et Post-objekt med oplysninger om reservedelen.
   // Future<String> betyder, at metoden returnerer en tekst,
   // når den asynkrone operation er færdig.
-  Future<String> createPost(Post post) async {
-    // Opretter adressen til vores nye endpoint.
+  Future<bool> createPost(Post post, {String? token}) async {
+    print('Opretter post med token: $token');
     final url = Uri.parse('$baseUrl/testPost');
+    final client = BrowserClient()..withCredentials = true;
 
-    // Sender en POST-request til API'et.
-    final response = await http.post(
-      // Adressen på vores endpoint.
-      url,
+    try {
+      final headers = <String, String>{
+        'Content-Type': 'application/json',
+        if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+      };
 
-      // Fortæller API'et, at vi sender data i JSON-format.
-      headers: {'Content-Type': 'application/json'},
-
-      // toJson() omdanner Post-objektet til et Map.
-      // jsonEncode() omdanner derefter vores Map til JSON.
-      body: jsonEncode(post.toJson()),
-    );
-
-    // Kontrollerer, om opslaget blev oprettet korrekt.
-    if (response.statusCode == 200) {
-      // Returnerer beskeden fra API'et.
-      return response.body;
-    } else {
-      // Kaster en fejl med statuskode og besked fra API'et.
-      throw Exception(
-        'Fejl ved oprettelse af opslag: '
-        '${response.statusCode} - ${response.body}',
+      final response = await client.post(
+        url,
+        headers: headers,
+        body: jsonEncode(post.toJson()),
       );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return true;
+      }
+
+      print('createPost fejlede (${response.statusCode}): ${response.body}');
+      return false;
+    } finally {
+      client.close();
+    }
+  }
+
+  Future<bool> logout() async {
+    final url = Uri.parse('$baseUrl/logout');
+    final response = await http.get(url);
+
+    if (response.statusCode == 200) {
+      return true;
+    } else {
+      return false;
     }
   }
 }
