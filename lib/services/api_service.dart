@@ -8,11 +8,7 @@ import '../models/LoginRequest.dart';
 import 'package:http/browser_client.dart';
 
 class ApiService {
-  // for at køre projekt her nu
-  // flutter run -d chrome --web-port=52563 --web-browser-flag="--disable-web-security"
 
-  // Adressen på vores CarPartsAPI.
-  // Portnummeret er fra vores api projekt
   //static const String baseUrl = 'http://localhost:5444';
   static const String baseUrl = 'http://localhost:5000';
 
