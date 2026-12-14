@@ -143,16 +143,7 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
                       ),
                     ],
                   ),
-
-                  // Afstand mellem tekstfelter
-                  const SizedBox(height: 10),
-
-                  // Den røde tekst under, som siger om vi har fundet bil eller ej
-                  const Text(
-                    'Bilmodel: Ikke fundet',
-
-                    style: TextStyle(color: Colors.red, fontSize: 16),
-                  ),
+                  
 
                   //afstand
                   const SizedBox(height: 25),

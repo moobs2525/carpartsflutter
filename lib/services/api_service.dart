@@ -9,11 +9,11 @@ import 'package:http/browser_client.dart';
 
 class ApiService {
 
-  //static const String baseUrl = 'http://localhost:5444';
-  static const String baseUrl = 'http://localhost:5000';
+  static const String baseUrl = 'http://localhost:5444';
+  //static const String baseUrl = 'http://localhost:5000';
 
   Future<bool> isCredentialsValid(LoginRequest loginRequest) async {
-  final url = Uri.parse('$baseUrl/Login');
+  final url = Uri.parse('$baseUrl/login');
   final client = BrowserClient()..withCredentials = true;
 
   try {
@@ -44,7 +44,7 @@ class ApiService {
   // når den asynkrone operation er færdig.
   Future<bool> createPost(Post post, {String? token}) async {
     print('Opretter post med token: $token');
-    final url = Uri.parse('$baseUrl/testPost');
+    final url = Uri.parse('$baseUrl/createPost');
     final client = BrowserClient()..withCredentials = true;
 
     try {
