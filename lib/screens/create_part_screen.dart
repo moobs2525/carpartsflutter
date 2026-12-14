@@ -4,24 +4,20 @@ import '../services/api_service.dart';
 import '../widgets/carparts_appbar.dart';
 import '../models/post.dart';
 
-// CreatePartScreen er skærmen, hvor brugeren kan oprette en reservedel.
+// Screen for creating a new car part.
 class CreatePartScreen extends StatefulWidget {
-  // Gemmer brugernavnet på den bruger, der er logget ind.
   final String username;
 
-  
   const CreatePartScreen({super.key, required this.username});
 
-  // Opretter den State-klasse, som styrer sidens tilstand.
   @override
   State<CreatePartScreen> createState() => _CreatePartScreenState();
 }
 
-// Denne klasse indeholder sidens tilstand og funktionalitet.
-// _ betyder det kun kan bruges i denne dart fil
+// Manages the state and functionality of the car part creation screen.
 class _CreatePartScreenState extends State<CreatePartScreen> {
-  // CONTROLLERS TIL TEKSTFELTER
 
+  // Controllers for the product input fields.
   final TextEditingController vinController = TextEditingController();
   final TextEditingController brandController = TextEditingController();
   final TextEditingController modelController = TextEditingController();
@@ -29,14 +25,12 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
   final TextEditingController titleController = TextEditingController();
   final TextEditingController priceController = TextEditingController();
 
-  // Gemmer den valgte stand på reservedelen.
-  // String? betyder, at variablen gerne må være null.
+  // Stores the selected product condition and available options.
   String? selectedCondition;
 
-  // Liste over de muligheder, brugeren kan vælge
   final List<String> conditions = ['Som ny', 'God stand', 'Renoveret'];
-  // Konverterer den valgte stand fra dropdown-menuen
-  // til den værdi, som vores C# API forventer.
+
+  // Converts the selected condition into the value expected by the API.
   int getProductState() {
     switch (selectedCondition) {
       case 'Som ny':
@@ -49,13 +43,11 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
         return 2;
 
       default:
-
-        // Returnerer -1, hvis brugeren ikke har valgt en stand.
         return -1;
     }
   }
 
-  // dispose() kaldes, når denne State fjernes permanent, og dermed frigive vores controllers
+  // Releases the controllers when the screen is disposed.
   @override
   void dispose() {
     vinController.dispose();
@@ -68,170 +60,117 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
     super.dispose();
   }
 
-  // build() opbygger det visuelle indhold på skærmen.
+  // Builds the car part creation screen.
   @override
   Widget build(BuildContext context) {
-    // Scaffold danner grundstrukturen for siden.
     return Scaffold(
-      // Sætter baggrundsfarven til hvid.
       backgroundColor: Colors.white,
 
-      // Her indsætter vi vores egen CarPartsAppBar.
-      appBar: CarPartsAppBar(username: widget.username, showBackButton: true),
+      // Displays the custom AppBar with a back button.
+      appBar: CarPartsAppBar(
+        username: widget.username,
+        showBackButton: true,
+      ),
 
-      // BODY - sidens hovedindhold
-      // SingleChildScrollView gør det muligt at scrolle op og ned på siden.
+      // Defines the scrollable form layout.
       body: SingleChildScrollView(
-        // Center placerer indholdet i midten vandret.
         child: Center(
           child: ConstrainedBox(
-            // Begrænser formularens bredde til 500 pixels.
             constraints: const BoxConstraints(maxWidth: 500),
 
             child: Padding(
-              // Laver 20 pixels afstand omkring formularen.
               padding: const EdgeInsets.all(20),
 
-              // Column placerer elementerne lodret.
               child: Column(
-                // CrossAxisAlignment.start betyder, at elementerne placeres mod venstre.
                 crossAxisAlignment: CrossAxisAlignment.start,
 
                 children: [
-                  // overskriften på siden
+                  // Screen title.
                   const Text(
                     'Opret ny reservedel',
-
-                    // Bestemmer tekstens størrelse og tykkelse.
-                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
 
-                  // Laver 25 pixels afstand til næste element.
                   const SizedBox(height: 25),
 
-                  // Row placerer elementerne vandret.
+                  // VIN input field and camera button.
                   Row(
                     children: [
-                      // Expanded får tekstfeltet til at fylde, den ledige plads i vores Row.
                       Expanded(
                         child: TextField(
-                          // Forbinder tekstfeltet med vinController.
                           controller: vinController,
-
-                          // InputDecoration bestemmer, hvordan tekstfeltet ser ud.
                           decoration: const InputDecoration(
-                            // tekst, der vises, indtil der bliver skrevet
                             hintText: 'Indtast stelnummer',
-
-                            // Laver en synlig ramme omkring feltet.
                             border: OutlineInputBorder(),
                           ),
                         ),
                       ),
 
-                      // Afstand mellem tekstfeltet og kameraikonet.
                       const SizedBox(width: 10),
 
-                      // Kamera- knap
                       IconButton(
-                        // onPressed bestemmer, hvad der sker,når brugeren trykker på kameraikonet.
-                        // vi skal måske have lavet den til at vi skal tage billede, snakker vi om senere
-                        onPressed: () {},
+                        onPressed: () {
+                          // Camera functionality not yet implemented.
+                        },
 
-                        // Kameraikonet.
                         icon: const Icon(Icons.camera_alt, size: 30),
                       ),
                     ],
                   ),
-                  
 
-                  //afstand
                   const SizedBox(height: 25),
 
-                  //overskriften på reservedel
+                  // Product title input field.
                   TextField(
-                    // Controlleren gemmer den tekst
                     controller: titleController,
-
                     decoration: const InputDecoration(
-                      // labelText viser feltets navn.
-                      // Teksten flytter sig op, når feltet aktiveres.
                       labelText: 'Overskrift',
-
                       border: OutlineInputBorder(),
                     ),
                   ),
 
-                  //afstand
                   const SizedBox(height: 20),
 
-                  // Tekstfelt til bilens mærke.
+                  // Vehicle brand input field.
                   TextField(
-                    // Forbinder tekstfeltet med brandController.
-                    // Controlleren gemmer det indtastede bilmærke.
                     controller: brandController,
-
-                    // InputDecoration bestemmer, hvordan tekstfeltet ser ud.
                     decoration: const InputDecoration(
-                      // labelText viser feltets navn.
-                      // Teksten flytter sig op, når feltet aktiveres.
                       labelText: 'Brand',
-
-                      // Laver en synlig ramme omkring feltet.
                       border: OutlineInputBorder(),
                     ),
                   ),
 
-                  // Afstand mellem tekstfelterne.
                   const SizedBox(height: 20),
 
-                  // Tekstfelt til bilens model.
+                  // Vehicle model input field.
                   TextField(
-                    // Forbinder tekstfeltet med modelController.
-                    // Controlleren gemmer den indtastede bilmodel.
                     controller: modelController,
-
-                    // Bestemmer tekstfeltets udseende.
                     decoration: const InputDecoration(
-                      // Viser navnet på tekstfeltet.
-                      // Teksten flytter sig op, når feltet aktiveres.
                       labelText: 'Model',
-
-                      // Laver en synlig ramme omkring feltet.
                       border: OutlineInputBorder(),
                     ),
                   ),
 
-                  // Afstand mellem tekstfelterne.
                   const SizedBox(height: 20),
 
-                  // Tekstfelt til bilens årstal.
+                  // Vehicle production year input field.
                   TextField(
-                    // Forbinder tekstfeltet med yearController.
-                    // Controlleren gemmer det indtastede årstal.
                     controller: yearController,
-
-                    // Viser et tastatur beregnet til indtastning af tal.
                     keyboardType: TextInputType.number,
-
-                    // Bestemmer tekstfeltets udseende.
                     decoration: const InputDecoration(
-                      // Viser navnet på tekstfeltet.
-                      // Teksten flytter sig op, når feltet aktiveres.
                       labelText: 'Year',
-
-                      // Laver en synlig ramme omkring feltet.
                       border: OutlineInputBorder(),
                     ),
                   ),
 
-                  // Afstand til næste tekstfelt.
                   const SizedBox(height: 20),
 
-                  // OutlinedButton.icon opretter en knap
+                  // Image upload button with placeholder functionality.
                   OutlinedButton.icon(
                     onPressed: () {
-                      // Billedupload har vi ikke lavet endnu, så der kommer en besked
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Billedupload tilføjes senere'),
@@ -239,99 +178,71 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
                       );
                     },
 
-                    // Ikon, der viser et kamera med et plus.
                     icon: const Icon(Icons.add_a_photo),
-
-                    //teksten på kanppen
                     label: const Text('Tilføj billede'),
                   ),
 
-                  //afstand
                   const SizedBox(height: 20),
 
-                  // DropdownButtonFormField opretter en menu, med varens stand
+                  // Dropdown menu for selecting the product condition.
                   DropdownButtonFormField<String>(
-                    // Viser den valgte værdi, den starter som null
                     initialValue: selectedCondition,
 
-                    //teksten varens stand bliver flyttet op når man aktivere dropdown
                     decoration: const InputDecoration(
                       labelText: 'Varens stand',
                       border: OutlineInputBorder(),
                     ),
 
-                    // items bestemmer, hvilke valgmuligheder, der skal vises i dropdown-menuen.
                     items: conditions.map((condition) {
                       return DropdownMenuItem(
-                        // Den værdi, som gemmes ved valg.
                         value: condition,
-
-                        // Den tekst, som vi ser.
                         child: Text(condition),
                       );
                     }).toList(),
 
-                    // onChanged bliver kaldt, når brugeren vælger en ny stand.
+                    // Updates the selected condition.
                     onChanged: (value) {
-                      // setState fortæller Flutter, at sidens tilstand har ændret sig.
                       setState(() {
-                        // Gemmer brugerens valg.
                         selectedCondition = value;
                       });
                     },
                   ),
 
-                  //afstand
                   const SizedBox(height: 20),
 
+                  // Product price input field.
                   TextField(
-                    // Controller til den indtastede pris.
                     controller: priceController,
 
-                    // Viser et tastatur, der er beregnet, til indtastning af tal og decimaltal.
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
 
-                    //viser pris i feltet og placere det højere op når vi aktiverer feltet
                     decoration: const InputDecoration(
                       labelText: 'Pris',
-
                       border: OutlineInputBorder(),
                     ),
                   ),
 
-                  //afstand
                   const SizedBox(height: 30),
 
-                  //opret vare
+                  // Button for validating and submitting the product data.
                   SizedBox(
-                    // Knappen fylder den tilgængelige bredde.
                     width: double.infinity,
-
-                    // Knappen får en højde på 55 pixels.
                     height: 55,
 
                     child: ElevatedButton.icon(
-                      // onPressed bliver kaldt, når brugeren trykker på Opret vare.
-                      //onPressed: () {
-                      //print(vinController.text);
-                      // her skal vi lave funktion til at indsætte data i db
-
                       onPressed: () async {
-                        // Henter prisen fra tekstfeltet og konverterer den til double.
-                        // replaceAll gør det muligt at anvende både komma og punktum.
+
+                        // Converts input values into the required data types.
                         final price = double.tryParse(
                           priceController.text.replaceAll(',', '.'),
                         );
 
-                        // Henter årstallet og konverterer det fra String til int.
                         final year = int.tryParse(yearController.text);
-
-                        // Henter den valgte stand som et heltal.
                         final state = getProductState();
 
-                        // Kontrollerer, om brugeren har udfyldt oplysningerne korrekt.
+                        // Validates the required product information.
                         if (vinController.text.trim().isEmpty ||
                             titleController.text.trim().isEmpty ||
                             brandController.text.trim().isEmpty ||
@@ -342,21 +253,19 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
                             year == null ||
                             year <= 0 ||
                             state == -1) {
-                          // Viser en besked, hvis der mangler oplysninger,
-                          // eller hvis nogle af oplysningerne er ugyldige.
+
+                          // Displays a message if the input is invalid.
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Udfyld alle felter korrekt'),
                             ),
                           );
 
-                          // Afslutter metoden, så der ikke sendes ugyldige data.
                           return;
                         }
 
                         try {
-                          // Opretter et Post-objekt med oplysningerne
-                          // fra vores tekstfelter og dropdown-menu.
+                          // Creates a Post object using the validated input.
                           final post = Post(
                             title: titleController.text.trim(),
                             price: price,
@@ -367,27 +276,25 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
                             year: year,
                           );
 
-                          // Opretter en instans af vores API-service.
+                          // Sends the Post object to the API.
                           final apiService = ApiService();
 
-                          // Sending vores Post-objekt til API'et.
-                          // await venter på svaret fra API'et.
                           bool result = await apiService.createPost(post);
 
-                          // Udskriver svaret fra API'et i konsollen.
+                          // Handles the response from the API.
                           if (result == true) {
                             if (!context.mounted) return;
-                            // Viser en besked om, at reservedelen er oprettet.
+
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Reservedelen er oprettet'),
                               ),
                             );
+
                             debugPrint('Reservedelen er oprettet');
                           } else {
                             if (!context.mounted) return;
 
-                            // Viser en besked til brugeren, hvis oprettelsen mislykkes.
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text(
@@ -395,18 +302,17 @@ class _CreatePartScreenState extends State<CreatePartScreen> {
                                 ),
                               ),
                             );
+
                             debugPrint('Kunne ikke oprette reservedelen');
                           }
                         } catch (e) {
-                          // Udskriver eventuelle fejl i konsollen.
+                          // Logs exceptions during the API request.
                           debugPrint('API fejl: $e');
                         }
                       },
 
-                      // Ikon med et flueben.
                       icon: const Icon(Icons.check_circle),
 
-                      // Teksten på knappen.
                       label: const Text(
                         'Opret vare',
                         style: TextStyle(fontSize: 18),

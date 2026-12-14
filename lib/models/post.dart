@@ -1,25 +1,14 @@
-// Post-klassen indeholder de oplysninger,
-// som skal sendes fra Flutter til vores API.
+// Represents the product data sent from Flutter to the API.
 class Post {
-  // API'et bruger også denne som reservedelens navn.
   final String title;
-
-  // Dart bruger double, mens vores C# API bruger decimal.
   final double price;
-
   final int state;
-
   final String vin;
-
   final String brand;
-
   final String model;
-
   final int year;
 
-  // Constructor til Post-klassen.
-  // required betyder, at alle oplysninger skal medsendes,
-  // når vi opretter en instans af Post.
+  // Constructor requiring all product information.
   const Post({
     required this.title,
     required this.price,
@@ -30,8 +19,7 @@ class Post {
     required this.year,
   });
 
-  // toJson() omdanner vores Post-objekt til et Map,
-  
+  // Converts the Post object into a map matching the API's expected JSON structure.
   Map<String, dynamic> toJson() {
     return {
       "_VinNumber": vin,

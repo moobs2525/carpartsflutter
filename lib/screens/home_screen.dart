@@ -2,90 +2,52 @@
 import 'create_part_screen.dart';
 import '../widgets/carparts_appbar.dart';
 
-
-
-// HomeScreen er vores forside,
+// Main screen of the application after successful login.
 class HomeScreen extends StatelessWidget {
 
-  // Gemmer brugernavnet på den bruger, der er logget ind.
-    final String username;
+  // Stores the username of the logged-in user.
+  final String username;
 
-
-  // Constructor til HomeScreen.
-  //
-  // super.key bruges af Flutter til at identificere widgets.
-  // required betyder, at vi SKAL sende et username med, når vi opretter en HomeScreen.
   const HomeScreen({
     super.key,
     required this.username,
   });
 
-
-  // build() er den metode, Flutter bruger til at opbygge det visuelle indhold på skærmen.
+  // Builds the home screen layout.
   @override
   Widget build(BuildContext context) {
-
-    // Scaffold danner grundstrukturen for vores side.
     return Scaffold(
-
-      // Sætter sidens baggrundsfarve til grå.
       backgroundColor: Colors.white,
 
-
-      // Her indsætter vi vores egen CarPartsAppBar.
+      // Displays the custom AppBar with user information.
       appBar: CarPartsAppBar(
         username: username,
       ),
 
-
-      // BODY - forsidens hoved indhold
-      body: Center( // Center placerer sit child i midten
-
-        
+      // Defines the centered layout and content size.
+      body: Center(
         child: ConstrainedBox(
-
-          // Begrænser indholdets maksimale bredde til 400 pixels.
           constraints: const BoxConstraints(maxWidth: 400),
 
-          child: Padding(// Padding laver indvendig afstand omkring indholdet.
-
-            
-            
-            // EdgeInsets.all(20) betyder, at der kommer 20 pixels afstand på alle fire sider.
+          child: Padding(
             padding: const EdgeInsets.all(20),
 
-            child: Column(// Column placerer sine children lodret.
-
-              
-              // MainAxisAlignment.center betyder, at indholdet bliver centreret langs Columns lodrette akse.
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
 
-              // children er en liste over de widgets, der skal placeres inde i vores Column.
               children: [
-                
-                // SizedBox bruges her til at bestemme størrelsen på vores knap.
+                // Button for creating a new car part.
                 SizedBox(
-
-                  // double.infinity betyder, at knappen forsøger at fylde hele den tilgængelige bredde.
                   width: double.infinity,
-
-                  // Knappen får en fast højde på 80 pixels.
                   height: 80,
 
-                  // ElevatedButton.icon opretter en knap, som både indeholder et ikon og en tekst.
                   child: ElevatedButton.icon(
-
-                    // onPressed bestemmer, hvad der sker, når brugeren trykker på knappen.
                     onPressed: () {
 
-                      // Navigator bruges til at skifte mellem forskellige skærme i Flutter.
+                      // Navigates to CreatePartScreen.
                       Navigator.push(
                         context,
-
-                        // MaterialPageRoute opretter en rute til den skærm, vi ønsker at åbne.
                         MaterialPageRoute(
-
-                          // builder opretter den nye skærm.
                           builder: (context) => CreatePartScreen(
                             username: username,
                           ),
@@ -93,49 +55,35 @@ class HomeScreen extends StatelessWidget {
                       );
                     },
 
-                    // Ikonet, der vises på knappen.
-                    icon: const Icon(Icons.add_circle_outline,
-
-                      // Bestemmer ikonets størrelse.
+                    icon: const Icon(
+                      Icons.add_circle_outline,
                       size: 30,
                     ),
 
-                    // Teksten, der vises på knappen.
-                    label: const Text('Opret vare',
+                    label: const Text(
+                      'Opret vare',
                       style: TextStyle(fontSize: 22),
                     ),
                   ),
                 ),
 
-
-                // Opretter et tomt område på 30 pixels mellem de to knapper.
                 const SizedBox(height: 30),
-                
-                // Opretter endnu en knap 
+
+                // Button for viewing existing car parts.
                 SizedBox(
-
-                  // Fylder den tilgængelige bredde.
                   width: double.infinity,
-
-                  // Fast højde på 80 pixels.
                   height: 80,
 
                   child: ElevatedButton.icon(
-
-                    // Denne funktion bliver kaldt,
-                    // når brugeren trykker på "Se varer".
                     onPressed: () {
-
-                      //vi har ikke lavet den endnu
+                      // Functionality not yet implemented.
                     },
 
-                    // Ikon, der forestiller et lager/inventar.
                     icon: const Icon(
                       Icons.inventory_2_outlined,
                       size: 30,
                     ),
 
-                    // Teksten på knappen.
                     label: const Text(
                       'Se varer',
                       style: TextStyle(fontSize: 22),
@@ -143,11 +91,8 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
 
-
                 const SizedBox(height: 30),
-                
               ],
-              
             ),
           ),
         ),
